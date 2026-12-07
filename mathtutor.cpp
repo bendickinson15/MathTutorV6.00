@@ -65,10 +65,10 @@ int GetNumericValue() {
 }
 
 //Function gets user's input as to if they want to do another question or not.
-string AskToPlayAgain() {
+string YesNoQuestion(string question) {
     string input = "?";
     while (true) { // Checks if user y or n expected is valid
-        cout<< "Would you like to go again? yes / y | no / n ";
+        cout<< question;
         getline(cin, input); //gets user's input
         cout << endl;
         // loop changes user answer to all lowercase

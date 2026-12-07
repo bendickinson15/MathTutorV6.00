@@ -17,7 +17,7 @@ using namespace std;
 void DisplayGameIntro();
 string GetUserName();
 vector<int> GenerateRandomQuestion(int mathLevel);
-string AskToPlayAgain();
+string YesNoQuestion(string question);
 int GetNumericValue();
 bool GiveThreeAttempts(const string& name, vector<int>& question, int& streakCorrect, int& streakIncorrect);
 void CheckForLevelChange(int& numCorrect, int& numIncorrect, int& level);

@@ -63,7 +63,7 @@ int main() {
         questions.push_back(row);
 
         //gets user's input as to if they want to play again or not
-        userInput = AskToPlayAgain();
+        userInput = YesNoQuestion("Would you like to go again? yes / y | no / n ");
     }while (userInput == "y" || userInput == "yes"); // Go again if the user says "y" or "yes"
 
     //displays summary report
