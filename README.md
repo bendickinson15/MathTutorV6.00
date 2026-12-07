@@ -35,14 +35,17 @@ This is a Silly Simple Math Tutor for young children.
 ### MathTutorV5
 - Functions for a lot of what the program does.
 - Separate header and function files
-
+### MathTutorV6
+- Saving to a file
+- Loading from a file
+- Error handling
 
 ## Maintainers
 [@bendickinson15](https://github.com/Derek0010) Benjamin Dickinson
 
 ## New Concepts Used
-- Functions
-- External files/headers
+- Reading and writing from files
+- Try catch for error handling
 
 
 ## Leveling up
