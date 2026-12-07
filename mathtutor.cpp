@@ -260,7 +260,7 @@ void DisplaySummaryReport(const vector<vector<int> > &allQuestions)
     //Gathers total amount of incorrect questions and outputs the result
     cout << "Total Incorrect:    " << numIncorrect << endl;
     //Takes the total correct questions and multiplies by 100 then divides by the total amount questions
-    int averageCorrect;
+    int averageCorrect = 0;
     if (!allQuestions.empty()) { //error handling for if questions is empty
         averageCorrect = (numCorrect * 100) / allQuestions.size();
     }
@@ -309,7 +309,7 @@ int LoadPastGame(string userName, vector<vector<int> > &allQuestions) {
 
     int totalQuestions = 0;
     fstream file;
-    file.open(FILE_NAME, ios::in | ios::trunc);
+    file.open(FILE_NAME, ios::in);
     if (!file.is_open()) {
         cout << "Looks like you're a new player!" << endl;
         cout << "Good luck!" << endl;
