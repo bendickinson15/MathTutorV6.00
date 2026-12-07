@@ -275,21 +275,59 @@ void SaveCurrentGame(string name, vector<vector<int> > &allQuestions) {
     if (userInput == "y" || userInput == "yes") {
         int totalQuestions = 0;
         cout << "Saving game, please wait..." << endl;
-        fstream inFile;
-        inFile.open(FILE_NAME, ios::out | ios::trunc);
-        if (!inFile.is_open()) {
+        fstream file;
+        file.open(FILE_NAME, ios::out | ios::trunc);
+        if (!file.is_open()) {
             throw runtime_error("Failed to open " + FILE_NAME + " for writing");
         }
         for (int i = 0; i < allQuestions.size(); i++) {
             totalQuestions++;
-            inFile << allQuestions.at(i).at(0) << " "
+            file << allQuestions.at(i).at(0) << " "
             << allQuestions.at(i).at(1) << " "
             << allQuestions.at(i).at(2) << " "
             << allQuestions.at(i).at(3) << " "
-            << allQuestions.at(i).at(4) << endl;
+            << allQuestions.at(i).at(4) << " "
+            << allQuestions.at(i).at(5) << endl;
         }
-        inFile.close();
+        file.close();
         cout << "Saved " << totalQuestions << " questions." << endl;
         return;
+    }
+}
+
+int LoadPastGame(string userName, vector<vector<int> > &allQuestions) {
+    string userInput;
+    int level = 0;
+    int leftNum = 0;
+    int mathSymbol = 0;
+    int rightNum = 0;
+    int answer = 0;
+    int attempts = 0;
+
+    int totalQuestions = 0;
+    fstream file;
+    file.open(FILE_NAME, ios::out | ios::trunc);
+    if (!file.is_open()) {
+        cout << "Looks like you're a new player!" << endl;
+        cout << "Good luck!" << endl;
+        return 0;
+    }
+    userInput = YesNoQuestion(userName + ", would you like to load your game?");
+    if (userInput == "no" || userInput == "n") {
+        cout << "Load game cancelled" << endl;
+        return 1;
+    }
+    if (userInput == "y" || userInput == "yes") {
+        cout << "Loading game, please wait..." << endl;
+        while (file >> level >> leftNum >> mathSymbol >> rightNum >> answer >> attempts) {
+            totalQuestions++;
+            allQuestions.push_back({level, leftNum, mathSymbol, rightNum, answer >> attempts});
+        }
+        if (!file.eof()) {
+            throw runtime_error("Failed to read all of " + FILE_NAME);
+        }
+        file.close();
+        cout << "Loaded " + totalQuestions << " questions." << endl;
+        return level;
     }
 }

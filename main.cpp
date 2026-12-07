@@ -40,6 +40,13 @@ int main() {
     //gets and stores user's name
     userName = GetUserName();
 
+    try {
+        level = LoadPastGame(userName, questions);
+    } catch (runtime_error &e) {
+        cout << endl;
+        cout << e.what() << endl;
+    }
+
     do {
         totalQuestions++;
 

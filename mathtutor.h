@@ -23,5 +23,6 @@ bool GiveThreeAttempts(const string& name, vector<int>& question, int& streakCor
 void CheckForLevelChange(int& numCorrect, int& numIncorrect, int& level);
 void DisplaySummaryReport(const vector<vector<int> > &allQuestions);
 void SaveCurrentGame(string userName, vector<vector<int> > &allQuestions);
+int LoadPastGame(string userName, vector<vector<int> > &allQuestions);
 
 #endif
