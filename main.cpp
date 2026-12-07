@@ -51,7 +51,15 @@ int main() {
         totalQuestions++;
 
         //generates a random question and puts the data into a vector
-        vector<int> row = GenerateRandomQuestion(level);
+        vector<int> row;
+
+        try {
+            row = GenerateRandomQuestion(level);
+        } catch (runtime_error &excpt) {
+            cout << endl;
+            cout << excpt.what() << endl; //displays error
+            return -1;
+        }
 
         //gives 3 attempts and stores whether correct or not to add to the streak of correct/incorrect
         isCorrect = GiveThreeAttempts (userName, row,totalCorrect,totalIncorrect);
