@@ -1,9 +1,9 @@
 /***************************************************************
-Program    : MathTutorV5
+Program    : MathTutorV6
 Programmer : Benjamin Dickinson
-Date       : 2026.11.21
-Github Repo: https://github.com/bendickinson15/MathTutorV5
-Description: Contains all function calls for main in MathTutorV5
+Date       : 2026.12.7
+Github Repo: https://github.com/bendickinson15/MathTutorV6.00
+Description: Contains all function calls for main in MathTutorV6
 ****************************************************************/
 #include <cctype> // for tolower
 #include <cstdlib> // for srand and rand

@@ -1,4 +1,4 @@
-# Math Tutor V5
+# Math Tutor V6
 
 <b>Table of Contents</b>
 - [Summary](#summary)

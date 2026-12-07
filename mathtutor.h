@@ -1,8 +1,8 @@
 /************************************************************
-Program    : MathTutorV5
+Program    : MathTutorV6
 Programmer : Benjamin Dickinson
-Date       : 2026.11.21
-Github Repo: https://github.com/bendickinson15/MathTutorV5
+Date       : 2026.12.7
+Github Repo: https://github.com/bendickinson15/MathTutorV6.00
 Description: Contains all prototypes for functions main calls
 *************************************************************/
 #ifndef MATHTUTORV5_MATHTUTOR_H

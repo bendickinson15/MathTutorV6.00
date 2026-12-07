@@ -1,9 +1,9 @@
 /********************************************************************************************************************************************
- Program....: MathTutorV5
+ Program....: MathTutorV6
  Programmers: Benjamin Dickinson
  Section....: 2 10:00am
- Date.......: 2026.10.30
- GitHub Repo: https://github.com/bendickinson15/MathTutorV5
+ Date.......: 2026.12.7
+ GitHub Repo: https://github.com/bendickinson15/MathTutorV6.00
  Description: An easy math tutor for young children. In version 3, it displays the program's intro, gets the full user's name,
               asks a simple question of + - * or /, tells them if they are correct or incorrect, asks if they want to go again,
               repeats if they do,and levels up or down if they get 3 correct or incorrect. After selecting no a summary report
