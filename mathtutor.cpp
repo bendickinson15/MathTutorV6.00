@@ -260,7 +260,10 @@ void DisplaySummaryReport(const vector<vector<int> > &allQuestions)
     //Gathers total amount of incorrect questions and outputs the result
     cout << "Total Incorrect:    " << numIncorrect << endl;
     //Takes the total correct questions and multiplies by 100 then divides by the total amount questions
-    int averageCorrect = (numCorrect * 100) / allQuestions.size();
+    int averageCorrect;
+    if (!allQuestions.empty()) { //error handling for if questions is empty
+        averageCorrect = (numCorrect * 100) / allQuestions.size();
+    }
     //Gathers average correct and outputs the result
     cout << "Average Correct:    " << averageCorrect << "%" << endl;
 }
@@ -306,28 +309,29 @@ int LoadPastGame(string userName, vector<vector<int> > &allQuestions) {
 
     int totalQuestions = 0;
     fstream file;
-    file.open(FILE_NAME, ios::out | ios::trunc);
+    file.open(FILE_NAME, ios::in | ios::trunc);
     if (!file.is_open()) {
         cout << "Looks like you're a new player!" << endl;
         cout << "Good luck!" << endl;
-        return 0;
+        return 1;
     }
     userInput = YesNoQuestion(userName + ", would you like to load your game?");
     if (userInput == "no" || userInput == "n") {
         cout << "Load game cancelled" << endl;
-        return 1;
+        return -1;
     }
     if (userInput == "y" || userInput == "yes") {
         cout << "Loading game, please wait..." << endl;
         while (file >> level >> leftNum >> mathSymbol >> rightNum >> answer >> attempts) {
             totalQuestions++;
-            allQuestions.push_back({level, leftNum, mathSymbol, rightNum, answer >> attempts});
+            allQuestions.push_back({level, leftNum, mathSymbol, rightNum, answer, attempts});
         }
         if (!file.eof()) {
             throw runtime_error("Failed to read all of " + FILE_NAME);
         }
         file.close();
-        cout << "Loaded " + totalQuestions << " questions." << endl;
+        cout << "Loaded " << totalQuestions << " questions." << endl;
         return level;
     }
+    return 0;
 }
