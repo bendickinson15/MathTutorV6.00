@@ -12,11 +12,14 @@ Description: Contains all function calls for main in MathTutorV6
 #include <limits> // Used to validate user answer data type
 #include <vector> // Allows for us to use the vector data type
 #include <iomanip> // this is needed for the set width command or setw
+#include <fstream> // required for file input and output
+#include <stdexcept> // for file error handling
 
 using namespace std;
 
 int currentRange = 10; // Starting maximum for number range
 const int MAX_ATTEMPTS = 3; // Maximum for number of attempts
+const string FILE_NAME = "mathtutor.txt";
 
 //Function displays ASCII art and math fun facts. Doesn't do anything major.
 void DisplayGameIntro() {
@@ -260,4 +263,33 @@ void DisplaySummaryReport(const vector<vector<int> > &allQuestions)
     int averageCorrect = (numCorrect * 100) / allQuestions.size();
     //Gathers average correct and outputs the result
     cout << "Average Correct:    " << averageCorrect << "%" << endl;
+}
+
+
+void SaveCurrentGame(string name, vector<vector<int> > &allQuestions) {
+    string userInput = YesNoQuestion(name + ", would you like to save your game?");
+    if (userInput == "no" || userInput == "n") {
+        cout << "Save game cancelled" << endl;
+        return;
+    }
+    if (userInput == "y" || userInput == "yes") {
+        int totalQuestions = 0;
+        cout << "Saving game, please wait..." << endl;
+        fstream inFile;
+        inFile.open(FILE_NAME, ios::out | ios::trunc);
+        if (!inFile.is_open()) {
+            throw runtime_error("Failed to open " + FILE_NAME + " for writing");
+        }
+        for (int i = 0; i < allQuestions.size(); i++) {
+            totalQuestions++;
+            inFile << allQuestions.at(i).at(0) << " "
+            << allQuestions.at(i).at(1) << " "
+            << allQuestions.at(i).at(2) << " "
+            << allQuestions.at(i).at(3) << " "
+            << allQuestions.at(i).at(4) << endl;
+        }
+        inFile.close();
+        cout << "Saved " << totalQuestions << " questions." << endl;
+        return;
+    }
 }

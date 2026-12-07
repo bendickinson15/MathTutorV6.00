@@ -22,5 +22,6 @@ int GetNumericValue();
 bool GiveThreeAttempts(const string& name, vector<int>& question, int& streakCorrect, int& streakIncorrect);
 void CheckForLevelChange(int& numCorrect, int& numIncorrect, int& level);
 void DisplaySummaryReport(const vector<vector<int> > &allQuestions);
+void SaveCurrentGame(string userName, vector<vector<int> > &allQuestions);
 
 #endif

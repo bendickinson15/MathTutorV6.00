@@ -34,13 +34,11 @@ int main() {
     vector<vector<int> >questions; //creates a 2D vector
 
     srand(time(NULL)); // Sets random seed to the time
-
     //display intro
     DisplayGameIntro();
 
     //gets and stores user's name
     userName = GetUserName();
-
 
     do {
         totalQuestions++;
@@ -69,6 +67,13 @@ int main() {
     //displays summary report
     DisplaySummaryReport(questions);
 
+    //asks if they want to save their game and then saves their game if so
+    try {
+        SaveCurrentGame(userName, questions);
+    } catch (runtime_error &e) {
+        cout << endl;
+        cout << e.what() << endl;
+    }
     // End of program
     cout << endl;
     cout << "Thanks for playing!" << endl;
